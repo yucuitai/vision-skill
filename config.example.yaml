@@ -1,0 +1,65 @@
+# Vision Skill 配置文件
+# 复制此文件为 config.yaml 并填入你的配置
+
+# 默认Provider（ollama/qwen/openai）
+default_provider: ollama
+
+# Provider配置
+providers:
+  # Ollama本地模型（推荐，免费）
+  ollama:
+    enabled: true
+    base_url: http://localhost:11434
+    model: qwen2.5vl:3b
+    timeout: 30
+    # 可选模型：
+    # - qwen2.5vl:3b (推荐，速度快)
+    # - qwen2.5vl:7b (效果更好)
+    # - llava:13b (经典视觉模型)
+    # - llama3.2-vision:11b
+
+  # 通义千问VL（国内推荐）
+  qwen:
+    enabled: false
+    api_key: ${QWEN_API_KEY}  # 环境变量或直接填写
+    model: qwen-vl-max
+    base_url: https://dashscope.aliyuncs.com/compatible-mode/v1
+    timeout: 30
+    # 可选模型：
+    # - qwen-vl-max (最强)
+    # - qwen-vl-plus (性价比)
+
+  # OpenAI GPT-4o（效果最好）
+  openai:
+    enabled: false
+    api_key: ${OPENAI_API_KEY}
+    model: gpt-4o
+    base_url: https://api.openai.com/v1
+    timeout: 60
+
+  # 其他OpenAI兼容接口
+  # custom:
+  #   enabled: false
+  #   api_key: ${CUSTOM_API_KEY}
+  #   model: your-model-name
+  #   base_url: https://your-api.com/v1
+  #   timeout: 30
+
+# 缓存设置
+cache:
+  enabled: true
+  ttl: 3600  # 缓存过期时间（秒）
+  max_size: 1000  # 最大缓存条目
+  directory: ~/.cache/vision-skill
+
+# 日志设置
+logging:
+  level: info  # debug/info/warn/error
+  file: ~/.cache/vision-skill/vision.log
+
+# 图片处理设置
+image:
+  max_size: 10485760  # 最大图片大小（10MB）
+  max_dimension: 4096  # 最大边长（像素）
+  quality: 85  # JPEG压缩质量
+  format: jpeg  # 输出格式（jpeg/png/webp）
